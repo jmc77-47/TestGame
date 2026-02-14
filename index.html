@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Border Villages</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1>Border Villages</h1>
+        <button type="button" class="info-btn" data-action="open-help" data-topic="production" aria-label="Core game systems">i</button>
+        <label class="village-picker">
+          Village
+          <select id="villageSelect" aria-label="Select village"></select>
+        </label>
+      </div>
+      <div id="resourceBar" class="resource-bar" aria-live="polite"></div>
+      <div class="topbar-right">
+        <button type="button" class="primary tutorial-launch" data-action="start-tutorial">Tutorial</button>
+        <div class="chip"><span>Tick</span><strong id="tickNumber">0</strong></div>
+        <div class="chip"><span>Next</span><strong id="tickCountdown">10.0s</strong></div>
+        <div class="chip"><span>Speed</span><strong id="speedBadge">1x</strong></div>
+        <div class="chip"><span>Population</span><strong id="populationBadge">0 / 0</strong></div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Main tabs">
+      <button type="button" class="tab-button active" data-tab="overview">Overview</button>
+      <button type="button" class="tab-button" data-tab="fields">Fields &amp; Buildings</button>
+      <button type="button" class="tab-button" data-tab="barracks">Barracks</button>
+      <button type="button" class="tab-button" data-tab="map">Map</button>
+      <button type="button" class="tab-button" data-tab="manager">Village Manager</button>
+      <button type="button" class="tab-button" data-tab="reports">Reports</button>
+      <button type="button" class="tab-button" data-tab="settings">Settings</button>
+    </nav>
+
+    <main class="main-content">
+      <section id="tab-overview" class="tab-panel active" aria-labelledby="overview">
+        <div id="overviewContent"></div>
+      </section>
+      <section id="tab-fields" class="tab-panel" aria-labelledby="fields">
+        <div id="fieldsContent"></div>
+      </section>
+      <section id="tab-barracks" class="tab-panel" aria-labelledby="barracks">
+        <div id="barracksContent"></div>
+      </section>
+      <section id="tab-map" class="tab-panel" aria-labelledby="map">
+        <div id="mapContent"></div>
+      </section>
+      <section id="tab-manager" class="tab-panel" aria-labelledby="manager">
+        <div id="managerContent"></div>
+      </section>
+      <section id="tab-reports" class="tab-panel" aria-labelledby="reports">
+        <div id="reportsContent"></div>
+      </section>
+      <section id="tab-settings" class="tab-panel" aria-labelledby="settings">
+        <div id="settingsContent"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="startModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="startModalTitle">
+    <div class="modal-card">
+      <h2 id="startModalTitle">Autosave Found</h2>
+      <p>An autosave was found. Choose how to start:</p>
+      <div class="modal-actions">
+        <button type="button" class="primary" data-action="start-continue-autosave">Continue Autosave</button>
+      </div>
+      <div class="modal-load-slot">
+        <label for="startSlotSelect">Load Named Slot</label>
+        <select id="startSlotSelect" aria-label="Load named slot"></select>
+        <button type="button" data-action="start-load-slot">Load Slot</button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="danger" data-action="start-new-game">New Game</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="combatModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="combatModalTitle">
+    <div class="modal-card">
+      <h2 id="combatModalTitle">Battle Report</h2>
+      <div id="combatModalBody"></div>
+      <div class="modal-actions">
+        <button type="button" data-action="close-combat-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="infoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-card modal-card-wide">
+      <h2 id="infoModalTitle">Feature Info</h2>
+      <div id="infoModalBody" class="modal-scroll"></div>
+      <div class="modal-actions">
+        <button type="button" data-action="close-info-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tutorialModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+    <div class="modal-card modal-card-wide tutorial-card">
+      <div class="tutorial-head">
+        <h2 id="tutorialTitle">Border Villages Tutorial</h2>
+        <span id="tutorialStepBadge" class="badge">Step 1 / 1</span>
+      </div>
+      <div id="tutorialBody" class="modal-scroll"></div>
+      <div class="modal-actions">
+        <button type="button" data-action="tutorial-prev">Previous</button>
+        <button type="button" class="primary" data-action="tutorial-next">Next</button>
+        <button type="button" data-action="tutorial-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" aria-live="polite"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
